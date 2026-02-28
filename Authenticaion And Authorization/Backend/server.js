@@ -26,14 +26,15 @@ app.use(
   }),
 );
 
-
 app.get("/user/find", async (req, res) => {
   let { email } = req.body;
   try {
-    let token = await jwt.sign({ email: email }, process.env.JWT_SECRET, {
+    let token = jwt.sign({ email: email }, process.env.JWT_SECRET, {
       expiresIn: "1h",
     });
-    let otherToken = await jwt.sign({email: email}, process.env.JWT_SECRET, {expiresIn: "7d"});
+    let otherToken = jwt.sign({ email: email }, process.env.JWT_SECRET, {
+      expiresIn: "7d",
+    });
 
     if (!token) {
       return res.status(401).send("token not genrated");
@@ -47,8 +48,6 @@ app.get("/user/find", async (req, res) => {
     console.log(error);
   }
 });
-
-
 
 let authRoute = (req, res, next) => {
   try {
